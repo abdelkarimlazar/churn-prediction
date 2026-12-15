@@ -3,7 +3,7 @@
 Projet final du cours Python Advanced AI Libraries (cas 1 : classification sur données tabulaires).
 Le modèle estime la probabilité qu'un client télécom résilie son contrat. Une application Streamlit affiche la prédiction et son explication SHAP.
 
-**Groupe :** [Nom 1], [Nom 2], [Nom 3], [Nom 4]
+**Groupe :** Abdelkarim Lazar, Abderrahim Arahoui, Saad Mohamed, Aymane Marouan
 
 **Vidéo de démonstration :** [lien ou nom du fichier à ajouter]
 
@@ -12,7 +12,7 @@ Le modèle estime la probabilité qu'un client télécom résilie son contrat. U
 Python 3.12 ou plus récent est nécessaire (projet testé avec Python 3.13).
 
 ```bash
-git clone [URL du dépôt]
+git clone https://github.com/abdelkarimlazar/churn-prediction.git
 cd churn-prediction
 python -m venv .venv
 source .venv/bin/activate        # Windows : .venv\Scripts\activate
