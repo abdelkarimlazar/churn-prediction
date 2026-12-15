@@ -1,0 +1,350 @@
+{
+  "threshold": 0.356,
+  "best": "Gradient boosting",
+  "comparison": [
+    {
+      "modèle": "Gradient boosting",
+      "AUC CV": 0.8502425404617199,
+      "écart-type CV": 0.010585323261410191,
+      "AUC validation": 0.8392040610710688,
+      "hyperparamètres": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 200
+      }
+    },
+    {
+      "modèle": "Forêt aléatoire",
+      "AUC CV": 0.8485996482557491,
+      "écart-type CV": 0.011334918212564896,
+      "AUC validation": 0.8375894494820325,
+      "hyperparamètres": {
+        "max_depth": 10,
+        "min_samples_leaf": 10
+      }
+    },
+    {
+      "modèle": "Régression logistique",
+      "AUC CV": 0.8481980498230147,
+      "écart-type CV": 0.01075741902920822,
+      "AUC validation": 0.8365250975225399,
+      "hyperparamètres": {
+        "alpha": 0.1
+      }
+    },
+    {
+      "modèle": "SVM (RBF)",
+      "AUC CV": 0.8191279491974444,
+      "écart-type CV": 0.011556487439205378,
+      "AUC validation": 0.8154498953731691,
+      "hyperparamètres": {
+        "C": 0.1
+      }
+    }
+  ],
+  "test": {
+    "Référence (toujours « reste »)": {
+      "accuracy": 0.7345635202271115,
+      "précision": 0.0,
+      "rappel": 0.0,
+      "F1": 0.0,
+      "ROC AUC": 0.5
+    },
+    "Modèle, seuil 0,50": {
+      "accuracy": 0.7998580553584103,
+      "précision": 0.6619718309859155,
+      "rappel": 0.5026737967914439,
+      "F1": 0.5714285714285714,
+      "ROC AUC": 0.8449482032602237
+    },
+    "Modèle, seuil 0,356": {
+      "accuracy": 0.7842441447835344,
+      "précision": 0.574468085106383,
+      "rappel": 0.7219251336898396,
+      "F1": 0.6398104265402843,
+      "ROC AUC": 0.8449482032602237
+    }
+  },
+  "confusion": {
+    "tn": 835,
+    "fp": 200,
+    "fn": 104,
+    "tp": 270
+  },
+  "ci": [
+    [
+      0.8227555782337813,
+      0.5992665207364969
+    ],
+    [
+      0.8658716800649227,
+      0.6758407852518464
+    ]
+  ],
+  "onnx_gap": 2.942108867642901e-07,
+  "onnx_same": 1409,
+  "n_test": 1409,
+  "calibration": [
+    {
+      "clients": 553,
+      "proba_moyenne": 0.04465640069262358,
+      "taux_réel": 0.04701627486437613
+    },
+    {
+      "clients": 207,
+      "proba_moyenne": 0.14352449567616368,
+      "taux_réel": 0.1642512077294686
+    },
+    {
+      "clients": 112,
+      "proba_moyenne": 0.24846518870157328,
+      "taux_réel": 0.24107142857142858
+    },
+    {
+      "clients": 118,
+      "proba_moyenne": 0.349346408175982,
+      "taux_réel": 0.3474576271186441
+    },
+    {
+      "clients": 135,
+      "proba_moyenne": 0.45113748497098366,
+      "taux_réel": 0.42962962962962964
+    },
+    {
+      "clients": 93,
+      "proba_moyenne": 0.5495041770808036,
+      "taux_réel": 0.4946236559139785
+    },
+    {
+      "clients": 191,
+      "proba_moyenne": 0.7238111414316402,
+      "taux_réel": 0.743455497382199
+    }
+  ],
+  "importance": {
+    "Contract": 0.6409039668966036,
+    "tenure": 0.4147894518562656,
+    "InternetService": 0.2508409562379522,
+    "TotalCharges": 0.21574691955542505,
+    "MonthlyCharges": 0.2140682620426803,
+    "OnlineSecurity": 0.1835646532174129,
+    "TechSupport": 0.15724083142004094,
+    "PaymentMethod": 0.14088704485223424,
+    "MultipleLines": 0.13476453542777564,
+    "PaperlessBilling": 0.10068636717117828,
+    "OnlineBackup": 0.08489061258119968,
+    "StreamingTV": 0.0730436331477822,
+    "SeniorCitizen": 0.041321508224950766,
+    "StreamingMovies": 0.03985259526550789,
+    "Dependents": 0.0374288261170751,
+    "PhoneService": 0.019866671388548682,
+    "gender": 0.008960235972884778,
+    "Partner": 0.0,
+    "DeviceProtection": 0.0
+  },
+  "by_contract": {
+    "Month-to-month": {
+      "clients": 773,
+      "départs réels": 329,
+      "départs détectés": 268,
+      "fausses alertes": 197,
+      "rappel": 0.8145896656534954
+    },
+    "One year": {
+      "clients": 300,
+      "départs réels": 36,
+      "départs détectés": 2,
+      "fausses alertes": 3,
+      "rappel": 0.05555555555555555
+    },
+    "Two year": {
+      "clients": 336,
+      "départs réels": 9,
+      "départs détectés": 0,
+      "fausses alertes": 0,
+      "rappel": 0.0
+    }
+  },
+  "cases": {
+    "Départ bien détecté": {
+      "p": 0.916567945866023,
+      "client": {
+        "tenure": 1.0,
+        "MonthlyCharges": 95.1,
+        "TotalCharges": 95.1,
+        "gender": "Male",
+        "SeniorCitizen": "Yes",
+        "Partner": "Yes",
+        "Dependents": "No",
+        "PhoneService": "Yes",
+        "MultipleLines": "Yes",
+        "InternetService": "Fiber optic",
+        "OnlineSecurity": "No",
+        "OnlineBackup": "No",
+        "DeviceProtection": "No",
+        "TechSupport": "No",
+        "StreamingTV": "Yes",
+        "StreamingMovies": "Yes",
+        "Contract": "Month-to-month",
+        "PaperlessBilling": "Yes",
+        "PaymentMethod": "Electronic check"
+      },
+      "shap": {
+        "tenure": 0.9545738362566242,
+        "MonthlyCharges": 0.3390124904515946,
+        "TotalCharges": 0.527868693659462,
+        "gender": -0.004440491277550981,
+        "SeniorCitizen": 0.12971807649273814,
+        "Partner": 0.0,
+        "Dependents": 0.0262384870869801,
+        "PhoneService": -0.00746162496335707,
+        "MultipleLines": 0.12854558631185833,
+        "InternetService": 0.25856377096126076,
+        "OnlineSecurity": 0.20587444224014784,
+        "OnlineBackup": 0.13331470763441775,
+        "DeviceProtection": 0.0,
+        "TechSupport": 0.22623376845744222,
+        "StreamingTV": 0.06518640474481119,
+        "StreamingMovies": 0.05215918350194131,
+        "Contract": 0.6601158199337003,
+        "PaperlessBilling": 0.07559174700632579,
+        "PaymentMethod": 0.1672461477513883
+      }
+    },
+    "Client fidèle bien reconnu": {
+      "p": 0.011769009424158271,
+      "client": {
+        "tenure": 71.0,
+        "MonthlyCharges": 19.7,
+        "TotalCharges": 1301.1,
+        "gender": "Male",
+        "SeniorCitizen": "No",
+        "Partner": "Yes",
+        "Dependents": "Yes",
+        "PhoneService": "Yes",
+        "MultipleLines": "No",
+        "InternetService": "No",
+        "OnlineSecurity": "No internet service",
+        "OnlineBackup": "No internet service",
+        "DeviceProtection": "No internet service",
+        "TechSupport": "No internet service",
+        "StreamingTV": "No internet service",
+        "StreamingMovies": "No internet service",
+        "Contract": "Two year",
+        "PaperlessBilling": "No",
+        "PaymentMethod": "Credit card (automatic)"
+      },
+      "shap": {
+        "tenure": -0.6168003025533902,
+        "MonthlyCharges": -0.10369509727043547,
+        "TotalCharges": -0.05474181903946822,
+        "gender": -0.014498402897114314,
+        "SeniorCitizen": -0.025102832920410528,
+        "Partner": 0.0,
+        "Dependents": -0.08324320941096988,
+        "PhoneService": -0.018237060901430683,
+        "MultipleLines": -0.21506251179908542,
+        "InternetService": -0.16402526783457777,
+        "OnlineSecurity": -0.15179152466236862,
+        "OnlineBackup": -0.06606406430920331,
+        "DeviceProtection": 0.0,
+        "TechSupport": -0.1374328417537087,
+        "StreamingTV": -0.07522140579186519,
+        "StreamingMovies": -0.024933052366280222,
+        "Contract": -0.9386812350601788,
+        "PaperlessBilling": -0.10397120280846883,
+        "PaymentMethod": -0.09520745538194449
+      }
+    },
+    "Fausse alerte": {
+      "p": 0.8503979608458193,
+      "client": {
+        "tenure": 1.0,
+        "MonthlyCharges": 79.15,
+        "TotalCharges": 79.15,
+        "gender": "Female",
+        "SeniorCitizen": "No",
+        "Partner": "No",
+        "Dependents": "No",
+        "PhoneService": "Yes",
+        "MultipleLines": "Yes",
+        "InternetService": "Fiber optic",
+        "OnlineSecurity": "No",
+        "OnlineBackup": "Yes",
+        "DeviceProtection": "No",
+        "TechSupport": "No",
+        "StreamingTV": "No",
+        "StreamingMovies": "No",
+        "Contract": "Month-to-month",
+        "PaperlessBilling": "Yes",
+        "PaymentMethod": "Mailed check"
+      },
+      "shap": {
+        "tenure": 1.0828288046072836,
+        "MonthlyCharges": 0.22320640664957922,
+        "TotalCharges": 0.619470020599609,
+        "gender": 0.004534167674832514,
+        "SeniorCitizen": -0.02629148394374527,
+        "Partner": 0.0,
+        "Dependents": 0.026159876351646304,
+        "PhoneService": -0.00746162496335707,
+        "MultipleLines": 0.11359755201060247,
+        "InternetService": 0.25856377096126076,
+        "OnlineSecurity": 0.20587444224014784,
+        "OnlineBackup": -0.08664778087722465,
+        "DeviceProtection": 0.0,
+        "TechSupport": 0.2271321984113961,
+        "StreamingTV": -0.040004783339439555,
+        "StreamingMovies": -0.0343713823058367,
+        "Contract": 0.688062354000285,
+        "PaperlessBilling": 0.11073812227319339,
+        "PaymentMethod": -0.08592750422519307
+      }
+    },
+    "Départ manqué": {
+      "p": 0.01890309456606811,
+      "client": {
+        "tenure": 55.0,
+        "MonthlyCharges": 57.55,
+        "TotalCharges": 3046.4,
+        "gender": "Male",
+        "SeniorCitizen": "No",
+        "Partner": "Yes",
+        "Dependents": "Yes",
+        "PhoneService": "Yes",
+        "MultipleLines": "No",
+        "InternetService": "DSL",
+        "OnlineSecurity": "Yes",
+        "OnlineBackup": "Yes",
+        "DeviceProtection": "No",
+        "TechSupport": "Yes",
+        "StreamingTV": "No",
+        "StreamingMovies": "No",
+        "Contract": "Two year",
+        "PaperlessBilling": "No",
+        "PaymentMethod": "Bank transfer (automatic)"
+      },
+      "shap": {
+        "tenure": -0.19917822487053147,
+        "MonthlyCharges": -0.1806335916915944,
+        "TotalCharges": -0.06061875594844419,
+        "gender": -0.014498402897114314,
+        "SeniorCitizen": -0.026634805147427932,
+        "Partner": 0.0,
+        "Dependents": -0.04758976053009195,
+        "PhoneService": -0.018237060901430683,
+        "MultipleLines": -0.08264643032879666,
+        "InternetService": -0.19155339003649624,
+        "OnlineSecurity": -0.15179152466236862,
+        "OnlineBackup": -0.06606406430920331,
+        "DeviceProtection": 0.0,
+        "TechSupport": -0.15708330897314965,
+        "StreamingTV": -0.04828590561974713,
+        "StreamingMovies": -0.024933052366280222,
+        "Contract": -0.9386812350601788,
+        "PaperlessBilling": -0.10397120280846883,
+        "PaymentMethod": -0.09520745538194449
+      }
+    }
+  }
+}
