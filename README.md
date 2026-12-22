@@ -5,7 +5,7 @@ Le modèle estime la probabilité qu'un client télécom résilie son contrat. U
 
 **Groupe :** Abdelkarim Lazar, Abderrahim Arahoui, Saad Mohamed, Aymane Marouan
 
-**Vidéo de démonstration :** [lien ou nom du fichier à ajouter]
+**Vidéo de démonstration :** [presentation.mp4](presentation.mp4)
 
 ## Installation
 
@@ -58,7 +58,7 @@ Modèle : gradient boosting (scikit-learn), seuil de décision de 0,356 choisi s
 | `models/metadata.json` | Seuil de décision et catégories connues |
 | `data/` | Jeu de données et exemple de CSV |
 | `reports/` | Figures, captures et métriques |
-| `report.pdf`, `presentation.pptx` | Rapport et présentation |
+| `report.pdf`, `presentation.pptx`, `presentation.mp4` | Rapport, présentation et vidéo de démonstration |
 
 ## Données
 
